@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Nexus YouTube Integration Privacy Notice</title>
+  <style>
+    :root { color-scheme: light; --ink:#172033; --muted:#526079; --line:#d7deea; --blue:#2459c4; --panel:#f4f7fc; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#edf2f9; color:var(--ink); font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    main { max-width:860px; margin:36px auto; padding:38px 44px; background:white; border:1px solid var(--line); border-radius:18px; box-shadow:0 10px 32px #1a2a4514; }
+    h1 { margin:0 0 8px; line-height:1.2; font-size:2rem; }
+    h2 { margin:30px 0 8px; font-size:1.2rem; }
+    p, li { max-width:76ch; }
+    a { color:var(--blue); }
+    .sub { color:var(--muted); margin:0 0 26px; }
+    .notice { padding:14px 18px; border-left:4px solid var(--blue); border-radius:8px; background:var(--panel); }
+    footer { border-top:1px solid var(--line); margin-top:32px; padding-top:16px; color:var(--muted); font-size:.92rem; }
+    @media (max-width:640px) { main { margin:12px; padding:24px 20px; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Nexus YouTube Integration Privacy Notice</h1>
+  <p class="sub">For the local Nexus tool used with the Idle After Midnight channel. Last updated: December 25, 2026.</p><p class="notice">Nexus uses YouTube API Services only when the channel owner starts a YouTube feature. The integration is read-only and stores the resulting channel data on the owner's computer.</p>
+
+  <h2>Who operates Nexus and how to contact the owner</h2>
+  <p>Nexus is a locally run video-editing and channel-research tool operated by the owner of the Idle After Midnight channel. For privacy questions or to request deletion of YouTube data stored by Nexus, use the <a href="https://chipscipys-spec.github.io/nexus-youtube-policies/contact.html">Idle After Midnight contact page</a>.</p>
+
+  <h2>YouTube API Services and information used</h2>
+  <p>Nexus uses <a href="https://developers.google.com/youtube">YouTube API Services</a>. The owner connects a Google account through Google's OAuth flow. Nexus requests read-only access. It does not upload, publish, edit, or delete YouTube videos or other YouTube content.</p>
+  <p>When the owner runs a YouTube feature, Nexus can request channel Analytics and Reporting data, including views, watch time, average view duration, average view percentage, engaged views when available, audience-retention reports, traffic-source reports, and reach/impression reports. It can also request limited video details needed for reports, such as a video ID, title, publication date, duration, and whether YouTube still returns the video.</p>
+  <p>Nexus uses this information to show local reports and help the owner review their own channel and video workflow. The OAuth connection is not used to collect data about other channels. It does not run YouTube polling in the background. Calculations or comparisons that require YouTube's separate approval remain disabled unless the owner records that approval in Nexus.</p>
+
+  <h2>Storage, security, and sharing</h2>
+  <p>The OAuth token is stored in Windows Credential Manager. YouTube API data is stored in a local SQLite database in the owner's Nexus workspace. Nexus does not send this data to a Nexus server or share it with other users. Google receives OAuth and API requests so it can provide the requested services; Google's handling is described in the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> and the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>.</p>
+  <p>The owner may make local backups, which can include the database. Nexus cleans its own database and its own database backups when the owner disconnects. Reports or other files created or exported separately may contain copies of YouTube data; Nexus's scheduled cleanup does not remove those files. The owner is responsible for deleting them and any personal backups.</p>
+
+  <h2>Retention and deletion</h2>
+  <p>On Windows, before Nexus stores anything from YouTube it adds a task to Windows Task Scheduler. The task runs daily at noon and shortly after sign-in, and starts as soon as possible after a missed run. It only works with files on the computer and does not contact YouTube, Google, or anyone else. If the task cannot be added, Nexus does not collect YouTube data and shows a warning if cleanup fails or stops running. The same cleanup also runs when Nexus starts or a YouTube command is used. Nothing can run while the computer is switched off or nobody is signed in; an overdue cleanup runs at the next start or sign-in.</p>
+  <p>Because cleanup runs daily, data that reaches its limit is removed on day 29, before the 30-day limit.</p>
+  <ul>
+    <li><strong>Authorization and video check:</strong> <code>youtube-check</code> confirms with Google that access is still granted and that saved videos still exist. A YouTube command also does this once the last check is 25 days old. These checks are never done in the background. If 29 days pass without a successful check, all stored YouTube API data, including Analytics and Reporting statistics, is deleted.</li>
+    <li><strong>Video details:</strong> Titles, publication dates, and durations received from the YouTube Data API are deleted 29 days after they were last retrieved, unless a check or command refreshed them. Information the owner entered or imported themselves is kept.</li>
+    <li><strong>Disconnect:</strong> The owner can run <code>youtube-disconnect</code>. Nexus deletes YouTube API data from its database and its own database backups immediately and asks Google to revoke the token. If Google cannot be reached, local data is still deleted, but revocation is pending and must be retried or completed in Google's security settings.</li>
+    <li><strong>Access removed at Google:</strong> When Nexus learns access was removed, it deletes the YouTube API data within 7 days, unless the owner signs in again first. In any case, the data is deleted when 29 days have passed since the last successful check.</li>
+    <li><strong>Deletion request:</strong> Email through the contact page above. The owner will delete the YouTube API data held by Nexus as soon as possible and within 7 calendar days. Deleting Nexus's copy does not delete anything from YouTube.</li>
+  </ul>
+  <p>Owner-created records, including packaging, notes, imported Studio files, and editing decisions, are kept when YouTube API data is disconnected or deleted. The owner is responsible for separately deleting their own exports and backups.</p>
+
+  <h2>Revoking access</h2>
+  <p>The owner can also revoke Nexus in <a href="https://security.google.com/settings/security/permissions">Google Account security settings</a>. A local deletion in Nexus does not delete anything from YouTube.</p>
+
+  <h2>Google and YouTube policies</h2>
+  <p>Nexus's use of YouTube API Services is subject to the <a href="https://developers.google.com/youtube/terms/developer-policies">YouTube API Services Developer Policies</a>. Google's Privacy Policy is at <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>; YouTube's Terms of Service are at <a href="https://www.youtube.com/t/terms">youtube.com/t/terms</a>.</p>
+
+  <footer>Privacy questions and deletion requests: <a href="https://chipscipys-spec.github.io/nexus-youtube-policies/contact.html">Contact Idle After Midnight</a>.</footer>
+</main>
+</body>
+</html>
+
