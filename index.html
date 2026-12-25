@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Nexus by Idle After Midnight</title>
+  <style>
+    :root { color-scheme:light; --ink:#172033; --muted:#526079; --line:#d7deea; --blue:#2459c4; --panel:#f4f7fc; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#edf2f9; color:var(--ink); font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    main { max-width:860px; margin:36px auto; padding:38px 44px; background:white; border:1px solid var(--line); border-radius:18px; box-shadow:0 10px 32px #1a2a4514; }
+    h1 { margin:0 0 8px; line-height:1.2; font-size:2rem; }
+    h2 { margin:30px 0 8px; font-size:1.2rem; }
+    p { max-width:76ch; }
+    a { color:var(--blue); }
+    .sub { color:var(--muted); margin:0 0 26px; }
+    .notice { padding:14px 18px; border-left:4px solid var(--blue); border-radius:8px; background:var(--panel); }
+    nav { display:flex; flex-wrap:wrap; gap:16px; border-top:1px solid var(--line); margin-top:32px; padding-top:18px; }
+    @media (max-width:640px) { main { margin:12px; padding:24px 20px; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Nexus</h1>
+  <p class="sub">A local video-editing and channel-research tool from Idle After Midnight.</p>
+  <p class="notice">Nexus helps its owner review recordings, plan edits, and inspect channel performance. Its optional YouTube connection is read-only and runs on the owner's computer when a YouTube feature is started. Nexus does not upload, publish, edit, or delete YouTube content.</p>
+  <h2>YouTube data and privacy</h2>
+  <p>The YouTube connection can read channel analytics, reports, and limited video details for local reporting. The data is stored on the owner's computer and handled as described in the privacy notice. The owner can disconnect the integration or request deletion using the contact page.</p>
+  <nav aria-label="Policies and contact">
+    <a href="privacy.html">Privacy notice</a>
+    <a href="terms.html">Terms of use</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</main>
+</body>
+</html>
